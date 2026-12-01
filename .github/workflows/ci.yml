@@ -1,0 +1,55 @@
+name: API & UI Test Automation
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    - cron: "30 3 * * *"   # nightly regression, 09:00 IST
+  workflow_dispatch:
+    inputs:
+      marker:
+        description: "pytest -m expression"
+        default: "not external"
+
+jobs:
+  api-tests:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.11", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Run API suite in parallel
+        run: pytest -m "api and not external" -n auto --reruns 1
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: api-report-py${{ matrix.python-version }}
+          path: reports/
+
+  ui-tests:
+    runs-on: ubuntu-latest
+    needs: api-tests
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - run: python -m playwright install --with-deps chromium
+      - name: Run UI + external suite
+        run: pytest -m "ui or external" --reruns 2 --tracing retain-on-failure
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ui-report
+          path: |
+            reports/
+            test-results/

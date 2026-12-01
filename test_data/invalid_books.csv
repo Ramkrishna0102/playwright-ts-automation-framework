@@ -1,0 +1,15 @@
+case,field,value,expected_status,expected_error_field
+title_empty,title,"",422,title
+title_too_long,title,repeat:A:201,422,title
+author_wrong_type,author,json:123,422,author
+isbn_short,isbn,json:"97812345",422,isbn
+isbn_letters,isbn,json:"97812345678AB",422,isbn
+price_zero,price,0,422,price
+price_negative,price,-10,422,price
+price_above_max,price,100000.01,422,price
+price_as_string,price,json:"199",422,price
+stock_negative,stock,-1,422,stock
+stock_above_max,stock,10001,422,stock
+stock_float,stock,2.5,422,stock
+stock_bool,stock,json:true,422,stock
+unknown_field,discount,10,422,unknown_fields

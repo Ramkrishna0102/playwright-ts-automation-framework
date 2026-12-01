@@ -1,0 +1,11 @@
+# Local run: the bundled SUT is started by pytest on this port.
+base_url: "http://127.0.0.1:5055"
+timeout: 10.0
+max_response_ms: 800
+admin_user: "qa_admin"
+admin_password: "Admin@123"
+viewer_user: "qa_viewer"
+viewer_password: "Viewer@123"
+booker_url: "https://restful-booker.herokuapp.com"
+ui_url: "https://www.saucedemo.com"
+retries: 2

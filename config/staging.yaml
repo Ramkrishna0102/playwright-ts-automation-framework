@@ -1,0 +1,12 @@
+# Example of a second environment. Secrets are expected from env vars in CI
+# (ADMIN_PASSWORD, VIEWER_PASSWORD ...), which override these values.
+base_url: "http://127.0.0.1:5056"
+timeout: 15.0
+max_response_ms: 1500
+admin_user: "qa_admin"
+admin_password: "Admin@123"
+viewer_user: "qa_viewer"
+viewer_password: "Viewer@123"
+booker_url: "https://restful-booker.herokuapp.com"
+ui_url: "https://www.saucedemo.com"
+retries: 3

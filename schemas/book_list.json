@@ -1,0 +1,26 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "BookList",
+  "type": "object",
+  "required": ["page", "size", "total", "items"],
+  "properties": {
+    "page": {"type": "integer", "minimum": 1},
+    "size": {"type": "integer", "minimum": 1, "maximum": 100},
+    "total": {"type": "integer", "minimum": 0},
+    "items": {"type": "array", "items": {"$ref": "#/definitions/book"}}
+  },
+  "definitions": {
+    "book": {
+      "type": "object",
+      "required": ["id", "title", "author", "isbn", "price", "stock"],
+      "properties": {
+        "id": {"type": "integer"},
+        "title": {"type": "string"},
+        "author": {"type": "string"},
+        "isbn": {"type": "string", "pattern": "^[0-9]{13}$"},
+        "price": {"type": "number"},
+        "stock": {"type": "integer"}
+      }
+    }
+  }
+}
